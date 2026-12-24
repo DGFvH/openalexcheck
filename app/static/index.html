@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Visitor counts by Vercel, which hosts the site: no cookies, own origin (the page's CSP nonce covers it). -->
+<script defer src="/_vercel/insights/script.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXHMX17XQ1"></script>
 <script>
@@ -174,6 +176,7 @@
         <li><strong>The configured LLM provider</strong> (<span class="provider-name-copy"></span>) receives the document text (needed to locate the reference list and citing sentences) and, for the misquote check, the citation snippets plus OpenAlex abstracts — nothing more. Requests run under the site owner's API key.</li>
         <li>All three providers state that data sent via an <em>API key</em> is <strong>not used to train their models</strong> by default.</li>
         <li><strong>Cookies.</strong> After you accept cookies, <strong>Google Analytics</strong> (gtag.js) sets cookies to measure how the site is used — page views, runs, model choice — never your document, references, keys or results.</li>
+        <li><strong>Visitor counts.</strong> Vercel, which hosts this site, counts page views without cookies: page, referring site, country and device type — never your document, references, keys or results.</li>
         <li>The <strong>CSV, Markdown and HTML downloads</strong> are written in your browser and never leave it. The <strong>PDF download</strong> posts the finished results table back to this server to be typeset, and the file is streamed straight back to you.</li>
         <li>This tool stores nothing: no database, no file writes, no logs of your document or keys.</li>
       </ul>

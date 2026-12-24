@@ -1332,6 +1332,18 @@ def test_cookie_bar_and_consent_mode_on_both_pages():
         assert html.index("gtag('consent', 'default'") < html.index("gtag('config'")
 
 
+def test_visitor_counter_runs_under_the_page_nonce():
+    import re
+    from fastapi.testclient import TestClient
+    from app import main
+    client = TestClient(main.app)
+    for path in ("/", "/edugenai", "/terms"):
+        r = client.get(path)
+        nonce = re.search(r"'nonce-([^']+)'", r.headers["content-security-policy"]).group(1)
+        assert f'<script nonce="{nonce}" defer src="/_vercel/insights/script.js"></script>' in r.text
+        assert "connect-src 'self'" in r.headers["content-security-policy"]
+
+
 # PDF export: the browser posts the rows it already built for the other
 # downloads and gets a typeset report back. Values come from a student's
 # document, so hostile text must not reach the PDF engine unescaped.
