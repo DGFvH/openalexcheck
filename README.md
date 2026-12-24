@@ -121,6 +121,9 @@ Both keys (LLM and optional OpenAlex) are strictly one-time use:
   runs in Consent Mode — its cookies are set once the visitor clicks "Accept
   cookies" in the bar (remembered in localStorage). Analytics only ever sees
   page views and usage, never document text, references, keys or results.
+- Vercel Web Analytics (`/_vercel/insights/script.js`, same origin) counts page
+  views without cookies, so it does not wait for that click. The path only
+  exists on Vercel; elsewhere the script is a harmless 404.
 - `GET /api/health` reports the live build (`api_version`, git sha) and whether
   OpenAlex requests go through the polite pool (`OPENALEX_MAILTO` set).
 - Every error message that leaves the server passes through a redaction
